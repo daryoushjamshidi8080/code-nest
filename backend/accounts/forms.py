@@ -38,3 +38,15 @@ class UserCreationForm(ModelForm):
         if commit:
             user.save()
         return user
+
+class VerificationEmailFrom(forms.Form):
+    """
+    A class for verification Email
+    """
+    code = forms.CharField(max_length=6)
+
+class ResetPassword(forms.Form):
+    """
+    a class for get Email
+    """
+    email = forms.EmailField()
