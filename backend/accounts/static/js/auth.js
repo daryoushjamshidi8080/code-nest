@@ -170,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // ---------- Terms Modal ----------
+    // ---------- Terms Modal login ----------
 
     const termsModal = document.getElementById("termsModal");
     const openTermsBtn = document.getElementById("openTermsBtn");
@@ -216,4 +216,37 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+
+    // -------- terms modal register ----------
+    const verificationModal = document.getElementById('verificationModal')
+
+    const verificationForm = document.getElementById('verificationForm')
+
+    const closeVerificationModal = document.getElementById('closeVerificationModal')
+
+    const resendVerificationCode = document.getElementById('resendVerificationMessage')
+    
+    const verificationMessage = document.getElementById('verificationMessage')
+
+    const closeVerificationMessage = document.getElementById('closeVerificationMessage')
+
+    
+    if (closeVerificationModal) {
+
+        closeVerificationModal.addEventListener('click', () =>
+            // close verification modal here 
+            
+            closeModal(verificationModal)
+        );
+    }
+
+    if (closeVerificationMessage) {
+        closeVerificationMessage.addEventListener('click', () =>
+            // close verification massage modal here
+            
+            closeModal(verificationMessage)
+        )
+    }
+
+    
 });

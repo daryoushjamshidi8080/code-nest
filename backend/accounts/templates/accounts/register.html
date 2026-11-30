@@ -207,7 +207,7 @@
                         </label>
                     </div>
 
-                    <button type="submit" class="btn-primary w-full">
+                    <button type="submit" id="btnCreateAccount" class="btn-primary w-full">
                         Create Account
                     </button>
 
@@ -312,13 +312,79 @@
         </div>
     </div>
 
+    <!-- Email Verification Modal -->
+     <div id="verificationModal" class="modal-overlay ">
+
+        <div class="modal-content">
+
+            <!-- modal header -->
+             <div class="flex justify-between items-center mb-5">
+                <h2 class="text-xl font-bold ">
+                    Verify Your Email 
+                </h2>
+             
+                <button 
+                    type="button"
+                    id="closeVerificationModal"
+                    class="text-slate-400 hover:text-red-500 text-2xl"
+                >
+                    &times;  
+                </button>
+            </div>
+
+            <!-- modal description -->
+             <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                We've sent a verification code to your email address.
+                Please enter the code below to verify your account.
+             </p>
+
+            <!-- Form -->
+            <form id="verificationForm" action="#" method="post">
+                <label for="verificationCode" class="block text-sm font-semibold mb-2">
+                    Verification Code
+                </label>
+                <input
+                    type="text"
+                    id="verificationCode"
+                    class="form-input"
+                    placeholder="Enter your 6-digit code"
+                    maxlength="6"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    required
+                >
+                <button type="submit" class="btn-primary w-full mt-2"> Verify Account </button>
+            </form>
+            <button type="button" id="resendVerificationCode" class="text-blue-500 hover:underline text-sm">Resend Code</button>         
+        </div>
+     </div>
+
+     <!-- Display Error message  -->
+     <div  class="modal-overlay" id="verificationMessage">
+        <div class="modal-content">
+            <div class="flex items-center justify-between ">
+                <h2 class="text-xl text-slate-500 dark:text-slate-400 m-1">
+                    Your code is incorrect 
+                </h2>
+                <button
+                type="button" 
+                class=" text-slate-500 h-10 w-10 justify-center hover:text-red-500 text-2xl transition rounded-full"
+                id="closeVerificationMessage"
+                aria-label="Close error message"
+                >
+                &times;
+                </button>
+            </div>
+        </div>
+     </div>
+     
     <!-- Footer -->
     <footer class="site-footer py-5 text-center text-sm">
         © 2026 CodeNest. Built for developers.
     </footer>
 
-    <script src="{% static "js/app.js" %}"></script>
-    <script src="{% static "js/auth.js" %}"></script>
+    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/auth.js' %}"></script>
 
 </body>
 </html>
