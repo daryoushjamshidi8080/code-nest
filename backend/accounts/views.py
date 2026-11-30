@@ -6,6 +6,10 @@ from .models import User
 from django.urls import reverse_lazy
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
+from django.http import JsonResponse
+from random import randint
+from tasks import send_email
+import secrets
 # Create your views here.
 
 
@@ -50,18 +54,77 @@ class RegisterView(FormView):
     success_url = reverse_lazy('home')
 
     def form_valid(self, form):
-        user = form.save()
-        print("User Valid :", user)
+        email = form.cleaned_data['email']
+        user = User.objects.filter(email=email).first()
 
-        login(self.request, user) # login auto before sign up
+        if user is None:
+            user = form.save(commit = False)
+            user.is_active = False
 
-        return super().form_valid(form)
+        elif user.is_active :
+            return JsonResponse({
+                "success":False,
+                "message" : "User already exists!"
+            },status=400)
+    
+        user.verify_code = f'{secrets.randbelow(900000) + 100000}'
+        user.save()
+    
+        send_email(email)
+
+        return JsonResponse({
+            "success" : True,
+            "message": "Register successful. please verification your email."
+        })
+        
+        # login(self.request, user) # login auto before sign up
+
+        # return super().form_valid(form)
     
     def form_invalid(self, form):
-        print("User invalid Error: ", form.errors)
-        return super().form_invalid(form)
+
+        return JsonResponse({
+            "success" : False,
+            "errors" : form.errors.get_json_data()
+        },status=400)
+    
+        # print("User invalid Error: ", form.errors)
+        # return super().form_invalid(form)
 
 
+class VerificationEmailView(View):
+    """
+    a class for get code email 
+    """
+    def post(self, request):
+        code = request.POST.get('code')
+        email = request.POST.get('email')
+        user = User.objects.filter(email=email).first()
+
+        if user is None:
+            return JsonResponse({
+                "success":False,
+                "message": "User not found."
+            }, status=404)
+
+
+        if str(user.verify_code) != code :
+            return JsonResponse({
+                "success":False,
+                "message":"Invalid verification code."
+            }, status=400)
+
+
+        user.is_active = True
+        user.verify_code = None
+        user.save()
+        
+        login(request, user)# login auto before sign up
+
+        return JsonResponse({
+            "success": True,
+            "message": "Email verified successfully"
+        })
 
 
 class LogoutView(View):
