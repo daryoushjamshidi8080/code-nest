@@ -63,7 +63,7 @@
             <!-- Register Card -->
             <div class="content-card p-8">
 
-                <form method='POST' id="registerForm" class="space-y-5">
+                <form method='POST' data-url={% url "register" %}  id="registerForm" class="space-y-5">
                     {% csrf_token %}
 
                     {% if form.non_field_errors %}
@@ -73,6 +73,9 @@
                             {% endfor %}
                         </ul>
                     {% endif %}
+                    <ul id="elementErrorMassageRegister" class="hidden rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700 space-y-1">
+                        <li id="errorMassageRegister"></li>
+                    </ul>
 
                     <div>
                         {% if form.first_name.errors %}
@@ -82,13 +85,13 @@
                             {% endfor %}
                         </ul>
                         {% endif %}
-                        <label for="fullName" class="block text-sm font-semibold mb-2">
+                        <label for="firstName" class="block text-sm font-semibold mb-2">
                             First Name
                         </label>
                         
                         <input
                             type="text"
-                            id="fullName"
+                            id="firstName"
                             name="first_name"
                             class="form-input"
                             placeholder="Your first name"
@@ -104,13 +107,13 @@
                             {% endfor %}
                         </ul>
                         {% endif %}
-                        <label for="fullName" class="block text-sm font-semibold mb-2">
+                        <label for="lastName" class="block text-sm font-semibold mb-2">
                             last Name
                         </label>
 
                         <input
                             type="text"
-                            id="fullName"
+                            id="lastName"
                             name="last_name"
                             class="form-input"
                             placeholder="Your last name"
@@ -313,7 +316,7 @@
     </div>
 
     <!-- Email Verification Modal -->
-     <div id="verificationModal" class="modal-overlay ">
+     <div id="verificationModal" class="modal-overlay hidden">
 
         <div class="modal-content">
 
@@ -339,12 +342,15 @@
              </p>
 
             <!-- Form -->
-            <form id="verificationForm" action="#" method="post">
+            <form id="verificationForm" method="POST">
+                {% csrf_token %}
+                
                 <label for="verificationCode" class="block text-sm font-semibold mb-2">
                     Verification Code
                 </label>
                 <input
                     type="text"
+                    name='code'
                     id="verificationCode"
                     class="form-input"
                     placeholder="Enter your 6-digit code"
@@ -360,10 +366,10 @@
      </div>
 
      <!-- Display Error message  -->
-     <div  class="modal-overlay" id="verificationMessage">
+     <div  class="modal-overlay hidden" id="verificationMessage">
         <div class="modal-content">
             <div class="flex items-center justify-between ">
-                <h2 class="text-xl text-slate-500 dark:text-slate-400 m-1">
+                <h2 id="MessageError" class="text-xl text-slate-500 dark:text-slate-400 m-1">
                     Your code is incorrect 
                 </h2>
                 <button
@@ -382,6 +388,10 @@
     <footer class="site-footer py-5 text-center text-sm">
         © 2026 CodeNest. Built for developers.
     </footer>
+
+    <script>
+        const verificationUrl = "{% url 'verification_email' %}";
+    </script>
 
     <script src="{% static 'js/app.js' %}"></script>
     <script src="{% static 'js/auth.js' %}"></script>
