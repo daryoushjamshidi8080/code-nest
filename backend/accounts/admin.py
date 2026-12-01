@@ -11,7 +11,7 @@ class UserAdmin(BaseUserAdmin):
     """
     model = User
     
-    list_display = ('email', 'first_name', 'last_name', 'role', 'is_staff', 'is_active')
+    list_display = ('email', 'verify_code','first_name', 'last_name', 'role', 'is_staff', 'is_active')
     list_filter = ('email','is_staff', 'is_active', 'role')
 
 

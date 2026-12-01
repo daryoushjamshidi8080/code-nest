@@ -230,7 +230,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const closeVerificationMessage = document.getElementById('closeVerificationMessage')
 
-    
+
+
     if (closeVerificationModal) {
 
         closeVerificationModal.addEventListener('click', () =>
@@ -249,4 +250,66 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     
+    registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault()
+
+        const formData = new FormData(registerForm)
+
+        const response = await fetch('', {
+            method: 'POST',
+            body:formData
+        })
+
+        const data = await response.json();
+
+        if (data.success) {
+            verificationModal.classList.remove('hidden')
+        } else {
+            console.log('error message :',data)
+            for (const filed in data.errors) {
+                data.errors[filed].forEach(error => { 
+                    const errorElement = document.getElementById(`errorMassageRegister`);
+                    const elementErrorMassageRegister = document.getElementById(`elementErrorMassageRegister`);
+                    elementErrorMassageRegister.classList.remove('hidden')
+                    if (errorElement) {
+                        errorElement.textContent = error.message;
+                    }
+                });
+            }
+
+        }
+
+
+    })
+    
+
+    // ------ get data ------
+    const messageError = document.getElementById('MessageError')
+    verificationForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        // --------- get Email value ----------
+        
+        const registeredEmail = document.getElementById('registerEmail').value;
+        const formData = new FormData(verificationForm)
+        formData.append('email', registeredEmail)
+
+        
+        const response = await fetch(verificationUrl, {
+            method: 'POST',
+            body: formData
+        })
+
+        const data = await response.json();
+
+        if (!data.success) {
+            verificationMessage.classList.remove('hidden')
+            messageError.textContent = data.message
+            setTimeout(() => {
+                verificationMessage.classList.add('hidden')
+            },3000)
+        } else {
+            window.location.href = data.redirect_url
+        }
+    })
+
 });
