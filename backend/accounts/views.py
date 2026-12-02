@@ -27,6 +27,7 @@ class LoginView(FormView):
     def form_valid(self, form):
         email = form.cleaned_data.get('email')
         password = form.cleaned_data.get('password')
+        
         user = authenticate(
             self.request,
             username = email,
@@ -70,11 +71,11 @@ class RegisterView(FormView):
             "success" : True,
             "message": "Register successful. please verification your email."
         })
-    
         # return super().form_valid(form)
     
     def form_invalid(self, form):
-        print('hellooo invalid form')
+
+
         email = form.data.get('email')
         user = User.objects.filter(email=email).first()
 
@@ -89,9 +90,9 @@ class RegisterView(FormView):
     
         send_email(email)
         return JsonResponse({
-                    "success" : True,
-                    "message": "Register successful. please verification your email."
-                })
+            "success" : True,
+            "message": "Register successful. please verification your email."
+            })
         
     
         # print("User invalid Error: ", form.errors)
@@ -124,9 +125,9 @@ class VerificationEmailView(View):
         user.is_active = True
         user.verify_code = None
         user.save()
-        print('oke shdod')
+
         login(request, user)# login auto before sign up
-        print('**********')
+
 
         return JsonResponse({
             "success": True,

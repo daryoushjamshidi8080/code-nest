@@ -223,8 +223,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const verificationForm = document.getElementById('verificationForm')
 
     const closeVerificationModal = document.getElementById('closeVerificationModal')
-
-    const resendVerificationCode = document.getElementById('resendVerificationMessage')
     
     const verificationMessage = document.getElementById('verificationMessage')
 
@@ -266,8 +264,8 @@ document.addEventListener("DOMContentLoaded", () => {
             verificationModal.classList.remove('hidden')
         } else {
             console.log('error message :',data)
-            for (const filed in data.errors) {
-                data.errors[filed].forEach(error => { 
+            for (const field in data.errors) {
+                data.errors[field].forEach(error => { 
                     const errorElement = document.getElementById(`errorMassageRegister`);
                     const elementErrorMassageRegister = document.getElementById(`elementErrorMassageRegister`);
                     elementErrorMassageRegister.classList.remove('hidden')
@@ -278,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         }
-
+        startOtpTimer(120);
 
     })
     
@@ -287,6 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const messageError = document.getElementById('MessageError')
     verificationForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+
         // --------- get Email value ----------
         
         const registeredEmail = document.getElementById('registerEmail').value;
@@ -311,5 +310,54 @@ document.addEventListener("DOMContentLoaded", () => {
             window.location.href = data.redirect_url
         }
     })
+
+
+    // -------- resend verification code ---------
+    const resendVerificationCode = document.getElementById('resendVerificationCode')
+    const otpTimer = document.getElementById('otpTimer')
+
+    let expiryInterval = null
+
+    function startOtpTimer(durationInSeconds = 120) { 
+        clearInterval(expiryInterval)
+
+        let remainingSeconds = durationInSeconds;
+        resendVerificationCode.classList.add('hidden');
+        otpTimer.classList.remove('text-rose-400');
+        otpTimer.classList.add('text-indigo-400');
+        otpTimer.classList.remove('hidden');  
+
+        function renderTime() {
+            const minutes = Math.floor(remainingSeconds / 60);
+            const seconds = remainingSeconds % 60;
+            otpTimer.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            if (remainingSeconds <= 15) {
+                otpTimer.classList.replace('text-indigo-400', 'text-rose-400');
+            }
+        }
+        renderTime();
+
+            expiryInterval = setInterval(() => {
+                remainingSeconds--;
+
+                if (remainingSeconds >= 0) {
+                    renderTime();
+                } else {
+
+                    clearInterval(expiryInterval);
+                    resendVerificationCode.classList.remove('hidden');  
+                    otpTimer.classList.add('hidden')
+                }
+            }, 1000);
+
+    }
+
+    
+
+    resendVerificationCode.addEventListener('click', async () => { 
+        startOtpTimer(120)
+    })
+
 
 });
