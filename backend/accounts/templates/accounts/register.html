@@ -388,6 +388,9 @@
             </div>
         </div>
      </div>
+     <form id="csrfForm" hidden>
+        {% csrf_token %}
+    </form>
      
     <!-- Footer -->
     <footer class="site-footer py-5 text-center text-sm">
@@ -396,6 +399,7 @@
 
     <script>
         const verificationUrl = "{% url 'verification_email' %}";
+        const ResentOtpCodeUrl = "{% url 'resend_otp' %}";
     </script>
 
     <script src="{% static 'js/app.js' %}"></script>

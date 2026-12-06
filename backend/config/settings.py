@@ -138,3 +138,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 AUTH_USER_MODEL = 'accounts.User'
+
+
+# redis configuration
+REDIS_HOST = config('REDIS_HOST', default=None)
+REDIS_PORT = config('REDIS_PORT', default=6379, cast=int)
+REDIS_DB = config('REDIS_DB', default=0, cast=int)
+OTP_EXPIRATION_TIME = config('OTP_EXPIRATION_TIME', default=120, cast=int)
+REDIS_USER = config('REDIS_USER', default=None)
+REDIS_PASSWORD = config('REDIS_PASSWORD', default=None)

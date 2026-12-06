@@ -13,3 +13,14 @@ services:
     environment:
       - DEBUG=True
       - SECRET_KEY=your_secret_key
+  redis:
+    image: redis:alpine
+    container_name: blog-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    volumes:
+    - redis_data:/data
+
+volumes:
+  redis_data:

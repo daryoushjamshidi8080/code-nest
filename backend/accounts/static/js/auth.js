@@ -276,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         }
-        startOtpTimer(120);
+        startOtpTimer(10);
 
     })
     
@@ -356,8 +356,44 @@ document.addEventListener("DOMContentLoaded", () => {
     
 
     resendVerificationCode.addEventListener('click', async () => { 
-        startOtpTimer(120)
-    })
 
+        const registeredEmail = document.getElementById('registerEmail').value;
+        const formData = new FormData()
+        formData.append('email', registeredEmail)
+        const csrfToken = document.querySelector('#csrfForm [name=csrfmiddlewaretoken]').value;
+
+        try {
+
+            const response = await fetch(ResentOtpCodeUrl, {
+                method: 'POST',
+                headers: {'X-CSRFToken': csrfToken},
+                body: formData
+            })
+
+
+            if (response.ok) { 
+                startOtpTimer(10)
+            } else {
+                verificationMessage.classList.remove('hidden')
+                messageError.textContent = data.message
+                setTimeout(() => {
+                    verificationMessage.classList.add('hidden')
+                },3000)
+            }
+        
+        
+        } catch (error) {
+
+            console.error('Error resending OTP:', error);
+
+            verificationMessage.classList.remove('hidden');
+            messageError.textContent = 'Network error. Please try again.';
+
+            setTimeout(() => {
+                verificationMessage.classList.add('hidden');
+            }, 3000);
+        }
+
+    })
 
 });
