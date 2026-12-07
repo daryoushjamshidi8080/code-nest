@@ -3,6 +3,7 @@ services:
     build: ./backend
     image : blog-app
     container_name: blog-app
+    restart: unless-stopped
     command : sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
     volumes:
       - ./backend:/app
@@ -17,10 +18,13 @@ services:
     image: redis:alpine
     container_name: blog-redis
     restart: unless-stopped
+    command: redis-server /usr/local/etc/redis/redis.conf
     ports:
       - "6380:6379"
     volumes:
     - redis_data:/data
+    - ./redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    - ./redis/users.acl:/usr/local/etc/redis/users.acl
 
 volumes:
   redis_data:
