@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 from decouple import config
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -119,8 +120,6 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.1/howto/static-files/
 
 
 # static files (CSS, JavaScript, Images)
@@ -138,3 +137,31 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 AUTH_USER_MODEL = 'accounts.User'
+
+
+# redis configuration
+REDIS_HOST = config('REDIS_HOST', default=None)
+REDIS_PORT = config('REDIS_PORT', default=6379, cast=int)
+REDIS_DB = config('REDIS_DB', default=0, cast=int)
+OTP_EXPIRATION_TIME = config('OTP_EXPIRATION_TIME', default=120, cast=int)
+REDIS_USER = config('REDIS_USER', default=None)
+REDIS_PASSWORD = config('REDIS_PASSWORD', default=None)
+
+# Email configuration
+EMAIL_HOST= config('EMAIL_HOST', default='smtp.gmail.com')
+EMAIL_PORT= config('EMAIL_PORT', default=587, cast=int)
+EMAIL_USE_TLS= config('EMAIL_USE_TLS', default=True, cast=bool)
+EMAIL_HOST_USER= config('EMAIL_HOST_USER',default=None)
+EMAIL_HOST_PASSWORD= config('EMAIL_HOST_PASSWORD', default=None)
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+
+# Celery configuration
+CELERY_BROKER_URL = (
+    f'amqp://{os.environ["RABBITMQ_USER"]}:'
+    f'{os.environ["RABBITMQ_PASS"]}@rabbitmq:5672//'
+)
+CELERY_RESULT_BACKEND= config('RESULT_BACKEND',cast=str)
+CELERY_TASK_TIME_LIMIT= config('TASK_TIME_LIMIT',cast=int)
+CELERY_TASK_SOFT_TIME_LIMIT= config('TASK_SOFT_TIME_LIMIT',cast=int) 
+CELERY_WORKER_CONCURRENCY= config('WORKER_CONCURRENCY',cast=int)

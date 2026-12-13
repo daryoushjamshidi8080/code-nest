@@ -1,9 +1,10 @@
 services:
   app:
     build: ./backend
-    image : blog-app
+    image: blog-app
     container_name: blog-app
-    command : sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    restart: unless-stopped
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
     volumes:
       - ./backend:/app
     ports:
@@ -13,3 +14,58 @@ services:
     environment:
       - DEBUG=True
       - SECRET_KEY=your_secret_key
+  redis:
+    image: redis:alpine
+    container_name: blog-redis
+    restart: unless-stopped
+    command: redis-server /usr/local/etc/redis/redis.conf
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - ./redis/users.acl:/usr/local/etc/redis/users.acl
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: blog-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
+    ports:
+      - "15673:15672"
+      - "5673:5672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  celery:
+    image: blog-app
+    container_name: blog-celery
+    restart: unless-stopped
+    command: celery -A config worker -l info
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env
+    depends_on:
+      - rabbitmq
+      - app
+      - redis
+  flower:
+    image: blog-app
+    container_name: blog-flower
+    restart: unless-stopped
+    command: celery -A config flower --port=5555
+    volumes:
+      - ./backend:/app
+    ports:
+      - "5556:5555"
+    env_file:
+      - .env
+    depends_on:
+      - rabbitmq
+      - celery
+
+volumes:
+  redis_data:
+  rabbitmq_data:

@@ -1,19 +1,17 @@
 from django.shortcuts import render
 from django.views import View
-from django.views.generic import TemplateView, CreateView, FormView
+from django.views.generic import FormView
 from .forms import UserLoginForm, UserCreationForm
 from .models import User
 from django.urls import reverse_lazy, reverse
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.http import JsonResponse
-from random import randint
-import secrets
-# Create your views here.
+from .services.email import send_otp_email
+from .services.otp import set_otp, verify_otp
 
 
-def send_email(email):
-    print(f'email: {email} sended successful! ')
+
 
 
 class LoginView(FormView):
@@ -27,6 +25,7 @@ class LoginView(FormView):
     def form_valid(self, form):
         email = form.cleaned_data.get('email')
         password = form.cleaned_data.get('password')
+        
         user = authenticate(
             self.request,
             username = email,
@@ -56,25 +55,32 @@ class RegisterView(FormView):
     success_url = reverse_lazy('home')
 
     def form_valid(self, form):
-
+        print('-------===-------------')
         email = form.cleaned_data['email']
         user = form.save(commit = False)
         user.is_active = False
     
-        user.verify_code = f'{secrets.randbelow(900000) + 100000}'
         user.save()
     
-        send_email(email)
+        otp = set_otp(email)
+
+        if otp is None:
+            return JsonResponse({
+                "success" : False,
+                "message": "Failed to generate OTP. Please try again later."
+            }, status=429)
+
+        send_otp_email.delay(email, otp)
 
         return JsonResponse({
             "success" : True,
             "message": "Register successful. please verification your email."
-        })
-    
+        },status=200)
         # return super().form_valid(form)
     
     def form_invalid(self, form):
-        print('hellooo invalid form')
+
+
         email = form.data.get('email')
         user = User.objects.filter(email=email).first()
 
@@ -83,15 +89,21 @@ class RegisterView(FormView):
                 "success" : False,
                 "errors" : form.errors.get_json_data()
             },status=400)
-        
-        user.verify_code = f'{secrets.randbelow(900000) + 100000}'
-        user.save()
     
-        send_email(email)
+        otp = set_otp(email)
+        
+        if otp is None:
+            return JsonResponse({
+                "success" : False,
+                "message": "Failed to generate OTP. Please try again later."
+            }, status=429)
+
+        send_otp_email.delay(email, otp)
+
         return JsonResponse({
-                    "success" : True,
-                    "message": "Register successful. please verification your email."
-                })
+            "success" : True,
+            "message": "Register successful. please verification your email."
+            },status=200)
         
     
         # print("User invalid Error: ", form.errors)
@@ -113,8 +125,7 @@ class VerificationEmailView(View):
                 "message": "User not found."
             }, status=404)
 
-
-        if str(user.verify_code) != code :
+        if not verify_otp(email, code):
             return JsonResponse({
                 "success":False,
                 "message":"Invalid verification code."
@@ -122,17 +133,17 @@ class VerificationEmailView(View):
 
 
         user.is_active = True
-        user.verify_code = None
+
         user.save()
-        print('oke shdod')
+
         login(request, user)# login auto before sign up
-        print('**********')
+
 
         return JsonResponse({
             "success": True,
             "message": "Email verified successfully",
             'redirect_url': reverse('home')
-        })
+        }, status=200)
 
 
 class LogoutView(View):
@@ -142,3 +153,34 @@ class LogoutView(View):
     def get(self, request):
         logout(request)
         return render(request, 'home/home.html')
+
+
+class ResendOTPView(View):
+    """
+    A class for resend OTP to user email
+    """
+    def post(self, request):
+        email = request.POST.get('email')
+        user = User.objects.filter(email=email).first()
+
+        if user is None:
+            return JsonResponse({
+                "success":False,
+                "message": "User not found."
+            }, status=404)
+
+        otp = set_otp(email)
+
+        if otp is None:
+            return JsonResponse({
+                "success" : False,
+                "message": "Failed to generate OTP. Please try again later."
+            }, status=429)
+
+
+        send_otp_email.delay(email, otp)
+
+        return JsonResponse({
+            "success" : True,
+            "message": "OTP resent successfully. Please check your email."
+        },status=200)
