@@ -62,7 +62,7 @@
             <!-- Login Card -->
             <div class="content-card p-8">
 
-                <form method="post" id="loginForm" class="space-y-5">
+                <form method="post" id="loginForm" action="{% url 'login' %}"  class="space-y-5">
                     {% csrf_token %}
                     <div>
                         {% if form.non_field_errors %}
@@ -72,6 +72,10 @@
                             {% endfor %}
                         </ul>
                         {% endif %}
+
+                        <ul id="elementErrorMassageLogin" class="hidden rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700 space-y-1">
+                        <li id="errorMassageLogin"></li>
+                        </ul>
                         <label for="email" class="block text-sm font-semibold mb-2">
                             Email Address
                         </label>
@@ -124,7 +128,7 @@
                         Sign In
                     </button>
 
-                    <p id="loginMessage" class="text-sm text-center hidden"></p>
+                    <!-- <p id="loginMessage" class="text-sm text-center hidden"></p> -->
 
                 </form>
 
@@ -204,6 +208,9 @@
     <footer class="site-footer py-5 text-center text-sm">
         © 2026 CodeNest. Built for developers.
     </footer>
+    <script>
+        const loginUrl = "{% url 'login' %}";
+    </script>
 
     <script src="{% static "js/app.js" %}"></script>
     <script src="{% static "js/auth.js" %}"></script>

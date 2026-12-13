@@ -35,11 +35,20 @@ class LoginView(FormView):
         if user is not None:
             login(self.request, user)
             messages.success(self.request, 'You have successfully logged in.')
-            return super().form_valid(form)
+            # return super().form_valid(form)
+            return JsonResponse({
+                'status': True,
+                "messages": 'login successfully',
+                'redirect_url': reverse('home')
+            },status=200)
 
         
         form.add_error(None, 'Invalid email or password')
-        return super().form_invalid(form)
+        # return super().form_invalid(form)
+        return JsonResponse({
+            'status': False,
+            "messages": form.errors.get_json_data()
+        },status=401)
     
     def get(self, request, *args, **kwargs):
         print('Login page openedP: ',request.POST.get('first_name'))
@@ -55,7 +64,6 @@ class RegisterView(FormView):
     success_url = reverse_lazy('home')
 
     def form_valid(self, form):
-        print('-------===-------------')
         email = form.cleaned_data['email']
         user = form.save(commit = False)
         user.is_active = False

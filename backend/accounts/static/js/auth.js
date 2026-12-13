@@ -58,12 +58,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (loginForm) {
-        loginForm.addEventListener("submit", (event) => {
+        loginForm.addEventListener("submit", async (event) => {
             event.preventDefault();
+            
 
             const email = document.getElementById("email").value.trim();
             const password = document.getElementById("password").value;
             const message = document.getElementById("loginMessage");
+            const errorMassageLogin = document.getElementById('errorMassageLogin')
+            const elementErrorMassageLogin = document.getElementById('elementErrorMassageLogin')
+
 
             if (!email || !password) {
                 showMessage(message, "Please complete all fields.", "error");
@@ -76,6 +80,36 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Demo mode: authentication is not connected yet.",
                 "error"
             );
+
+
+            try {
+                const formData = new FormData(loginForm);
+
+                const response = await fetch(loginUrl, {
+                    method: 'POST',
+                    body: formData
+                })
+                
+                const data = await response.json();
+
+                if (response.ok) {
+                    window.location.href = data.redirect_url
+
+                } else {
+                    elementErrorMassageLogin.classList.remove('hidden')
+                    for (const field in data.messages) {
+                        data.messages[field].forEach(error => {
+                        errorMassageLogin.textContent = error.message
+                        })
+                    }
+
+                }
+                
+                
+            } catch (e){
+                console.error('error login: ', e)
+                
+            }
         });
     }
 
