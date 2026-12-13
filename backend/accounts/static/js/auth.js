@@ -369,7 +369,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 headers: {'X-CSRFToken': csrfToken},
                 body: formData
             })
+            
 
+            const data = await response.json(); 
 
             if (response.ok) { 
                 startOtpTimer(10)
@@ -384,10 +386,10 @@ document.addEventListener("DOMContentLoaded", () => {
         
         } catch (error) {
 
-            console.error('Error resending OTP:', error);
+            // console.log('Error resending OTP:', error);
 
             verificationMessage.classList.remove('hidden');
-            messageError.textContent = 'Network error. Please try again.';
+            messageError.textContent = 'Network error. Please try again.'
 
             setTimeout(() => {
                 verificationMessage.classList.add('hidden');

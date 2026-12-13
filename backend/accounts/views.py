@@ -55,7 +55,7 @@ class RegisterView(FormView):
     success_url = reverse_lazy('home')
 
     def form_valid(self, form):
-
+        print('-------===-------------')
         email = form.cleaned_data['email']
         user = form.save(commit = False)
         user.is_active = False
@@ -70,7 +70,7 @@ class RegisterView(FormView):
                 "message": "Failed to generate OTP. Please try again later."
             }, status=429)
 
-        send_otp_email(email, otp)
+        send_otp_email.delay(email, otp)
 
         return JsonResponse({
             "success" : True,
@@ -98,7 +98,7 @@ class RegisterView(FormView):
                 "message": "Failed to generate OTP. Please try again later."
             }, status=429)
 
-        send_otp_email(email, otp)
+        send_otp_email.delay(email, otp)
 
         return JsonResponse({
             "success" : True,
@@ -170,8 +170,6 @@ class ResendOTPView(View):
             }, status=404)
 
         otp = set_otp(email)
-        
-        print('otp result: ', otp)
 
         if otp is None:
             return JsonResponse({
@@ -180,7 +178,7 @@ class ResendOTPView(View):
             }, status=429)
 
 
-        send_otp_email(email, otp)
+        send_otp_email.delay(email, otp)
 
         return JsonResponse({
             "success" : True,

@@ -25,12 +25,11 @@ def set_otp(email):
     """
     otp = generate_otp()
     key = f'otp:{email}'
-
     result = rd.set(key, otp, ex=30, nx=True)  # Set expiration time in seconds
-
     
     if result :
         return otp
+    
     return None  # Return None if the OTP could not be set (e.g., key already exists)
 
 
@@ -63,11 +62,12 @@ def check_connection():
     """
     Check the connection to the Redis server.
     """
+
     try:
         rd.ping()
         return True
-    except redis.ConnectionError:
-        return False
+    except redis.ConnectionError as e:
+        return False, 'error : ', e
 
 
 
