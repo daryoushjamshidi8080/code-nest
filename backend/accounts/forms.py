@@ -50,3 +50,42 @@ class ResetPassword(forms.Form):
     a class for get Email
     """
     email = forms.EmailField()
+
+
+class ForgetPasswordForm(forms.Form):
+    """
+    a class for getting email for resetpassword 
+    """
+    email = forms.EmailField()
+
+
+class ResetPasswordForm(forms.Form):
+    """
+    a class for get new password and confirm password for forgot password
+    """
+    password = forms.CharField(widget=forms.PasswordInput)
+    confirm_password = forms.CharField(widget=forms.PasswordInput)
+
+    def clean_password(self):
+        password = self.cleaned_data['password']
+
+        if len(password) <8 :
+            raise forms.ValidationError(
+                'Password must be at least 8 characters.'
+            )
+
+        return password
+
+    def clean(self):
+        cleaned_data =  super().clean()
+
+        password = cleaned_data.get('password')
+        confirm_password = cleaned_data.get('confirm_password')
+
+        if password != confirm_password:
+                self.add_error(
+                    'confirm_password',
+                    'The two password fields did not match.'
+                )
+
+        return cleaned_data

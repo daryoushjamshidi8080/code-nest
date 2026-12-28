@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 from decouple import config
+import django_redis
 import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -55,6 +56,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'accounts.middleware.SessionMonitorMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -165,3 +167,26 @@ CELERY_RESULT_BACKEND= config('RESULT_BACKEND',cast=str)
 CELERY_TASK_TIME_LIMIT= config('TASK_TIME_LIMIT',cast=int)
 CELERY_TASK_SOFT_TIME_LIMIT= config('TASK_SOFT_TIME_LIMIT',cast=int) 
 CELERY_WORKER_CONCURRENCY= config('WORKER_CONCURRENCY',cast=int)
+
+
+
+
+#session 
+CACHES = {
+    "default":{
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": f"redis://redis:{REDIS_PORT}/1",
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+            "USERNAME": REDIS_USER,
+            "PASSWORD":  REDIS_PASSWORD
+        },
+    }
+}
+
+SESSION_ENGINE = "django.contrib.sessions.backends.cache"
+SESSION_CACHE_ALIAS = "default"
+SESSION_COOKIE_AGE = config('SESSION_COOKIE_AGE', cast=int, default=1800)
+SESSION_SAVE_EVERY_REQUEST = False
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"

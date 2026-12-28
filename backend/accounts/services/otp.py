@@ -25,7 +25,7 @@ def set_otp(email):
     """
     otp = generate_otp()
     key = f'otp:{email}'
-    result = rd.set(key, otp, ex=30, nx=True)  # Set expiration time in seconds
+    result = rd.set(key, otp, ex=118, nx=True)  # Set expiration time in seconds
     
     if result :
         return otp
