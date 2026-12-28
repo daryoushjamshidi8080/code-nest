@@ -84,13 +84,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
                 const formData = new FormData(loginForm);
-
+                
                 const response = await fetch(loginUrl, {
                     method: 'POST',
                     body: formData
                 })
                 
                 const data = await response.json();
+
+                // console.log(data)
 
                 if (response.ok) {
                     window.location.href = data.redirect_url
@@ -114,23 +116,44 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (forgotForm) {
-        forgotForm.addEventListener("submit", (event) => {
+        forgotForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
             const email = document.getElementById("resetEmail").value.trim();
             const message = document.getElementById("forgotMessage");
-
+            const formData = new FormData(forgotForm)
+        
             if (!email) {
                 showMessage(message, "Please enter your email.", "error");
                 return;
             }
 
             // Demo only - connect to Django password reset API later.
-            showMessage(
-                message,
-                "Password recovery is not connected yet.",
-                "error"
-            );
+            // showMessage(
+            //     message,
+            //     "Password recovery is not connected yet.",
+            //     "error"
+            // );
+
+            try {
+
+                const response = await fetch(forgotPasswordUrl, {
+                    method: 'POST',
+                    body: formData
+                })
+                // console.log('Status:', response.status);
+                // console.log('Content-Type:', response.headers.get('content-type'));
+                const data = await  response.json()
+
+                if (response.ok) {
+                    
+                } else {
+                    console.log(data)
+                }
+
+            } catch(e) {
+                console.error('error : ', e)
+            }
         });
     }
 
@@ -293,7 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
         })
 
         const data = await response.json();
-
+        console.log(data)
         if (data.success) {
             verificationModal.classList.remove('hidden')
         } else {

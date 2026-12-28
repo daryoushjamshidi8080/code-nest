@@ -28,7 +28,36 @@ CodeNest Team
         fail_silently=False
     )
 
-    print('send_mail result: ', result)
+    print('send Otp code result: ', result)
 
 
+    return result
+
+
+@celery_app.task(name='send_reset_password_link', bind=True)
+def reset_password_email(self, email, link):
+    """
+    send email with celery 
+    """
+    subject = "Reset Password CodeNest"
+    message = f"""
+go to this link 
+
+
+*** {link} ***
+
+Create your new password after this is your password 
+
+the link expire 15 minute so getting new link
+"""
+
+    result = send_mail(
+            subject=subject,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[email],
+            fail_silently=False
+        )
+    print('send reset password link result: ', result)
+    
     return result
