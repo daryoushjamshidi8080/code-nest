@@ -5,11 +5,10 @@
 
 {% block content %}
 
-<div class="w-full max-w-md mx-auto">
+<div class="w-full max-w-md mx-auto pt-10 m-10">
     <ul id="elementErrorMassageResetPassword" class="hidden rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700 space-y-1">
         <li id="errorMassageResetPassword"></li>
     </ul>
-
     <div class="mb-6">
         <h1 class="text-2xl font-bold">Reset Password</h1>
         <p class="text-sm text-gray-500 mt-2">
@@ -17,7 +16,7 @@
         </p>
     </div>
 
-    <form method="POST" class="space-y-4">
+    <form method="POST" id='formResetPassword' class="space-y-4">
         {% csrf_token %}
 
         <div>
@@ -65,3 +64,54 @@
 </div>
 
 {% endblock %}
+
+{% block js %}
+<script src="src="{% static "js/home.js" %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+ <script> 
+
+    const resetPasswordUrl = window.location.pathname;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const formResetPassword = document.getElementById('formResetPassword')
+        const elementErrorMassageResetPassword = document.getElementById('elementErrorMassageResetPassword')
+        const errorMassageResetPassword = document.getElementById('errorMassageResetPassword')
+        
+        formResetPassword.addEventListener('submit', async (e) => {
+            e.preventDefault()
+            
+            const formData = new FormData(formResetPassword)
+    
+            try {
+                const response = await fetch(resetPasswordUrl,{
+                method: 'POST',
+                body: formData
+                })
+
+                const data = await response.json()
+                
+                if (response.ok) {
+                    // window.location.href = ;
+                    console.log('url : ', data.redirect_url)
+                    
+                } else {
+                    console.log('error data : ', data.message)
+                    for (const field in data.errors) {
+                        data.errors[field].forEach(error => {
+                            errorMassageResetPassword.textContent = error.message;
+                        });
+                    }
+
+                }
+            } catch(e){
+                console.error('error message reset password page :', e)
+            }
+            
+            
+        })
+        
+    })
+
+</script>
+{% endblock %}
+

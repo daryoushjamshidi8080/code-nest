@@ -177,7 +177,8 @@
                 you will receive instructions to reset your password.
             </p>
 
-            <form id="forgotForm" class="space-y-4">
+            <form id="forgotForm" method='post' class="space-y-4">
+                {% csrf_token %}
 
                 <div>
                     <label for="resetEmail" class="block text-sm font-semibold mb-2">
@@ -187,6 +188,7 @@
                     <input
                         type="email"
                         id="resetEmail"
+                        name='email'
                         class="form-input"
                         placeholder="you@example.com"
                         required
@@ -210,6 +212,7 @@
     </footer>
     <script>
         const loginUrl = "{% url 'login' %}";
+        const forgotPasswordUrl = "{% url 'forgot_password' %}";
     </script>
 
     <script src="{% static "js/app.js" %}"></script>

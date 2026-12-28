@@ -75,15 +75,14 @@ class SessionManager:
             SessionStore().delete(evicted)
 
         return evicted
-    def get_active_session(self, user_id):
-        key = self._key(user_id)
+    def get_active_session(self, user_id, session):
+        key = self._key(int(user_id))
         now = int(time.time())
 
-        self.redis.zremrangebyscore(key, "-inf", now)
-
-        return self.redis.zrange(
-            key, 0, -1, withscores=True
-        )
+        print('result :', self.redis.zremrangebyscore(key, "-inf", now ))
+        if self.redis.zscore(key, session) is not None:
+            return True
+        return False
 
     def remove_session(self, user_id, session_key):
 
