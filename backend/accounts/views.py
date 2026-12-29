@@ -21,6 +21,7 @@ class LoginView(FormView):
     success_url = reverse_lazy('home')
 
     def form_valid(self, form):
+        
         email = form.cleaned_data.get('email')
         password = form.cleaned_data.get('password')
         
@@ -32,6 +33,7 @@ class LoginView(FormView):
 
         if user is not None:
             login(self.request, user)
+            # print('user_id : ', user.id)
             messages.success(self.request, 'You have successfully logged in.')
             # return super().form_valid(form)
             return JsonResponse({
@@ -141,8 +143,6 @@ class VerificationEmailView(View):
         user.is_active = True
 
         user.save()
-        request.session['user_name'] = 'daruoush'
-        print('session : ',request.session.session_key)
         login(request, user)# login auto before sign up
 
 
@@ -257,20 +257,21 @@ class ResetPasswordConfirmView(View):
         """
         user_id = get_reset_password_user_id(token)
 
-        print('user_id ', user_id)
+
         if user_id is None :
             return JsonResponse({
                 'success':False,
-                "message": 'The token is invalid. please get new link 3'
-            })
+                "errors": 'The token is invalid. please get new link',
+                'redirect_url': reverse('login')
+            }, status=401)
 
         user = User.objects.filter(pk=user_id).first()
 
         if user is None:
             return JsonResponse({
                 'success':False,
-                "message": 'The token is invalid. please get new link 4'
-            })
+                "message": 'The token is invalid. please get new link'
+            }, status=401)
 
         return render(request,'accounts/reset_pass.html')
 
@@ -284,7 +285,7 @@ class ResetPasswordConfirmView(View):
         if user_id is None :
             return JsonResponse({
                 'success':False,
-                "message": 'The token is invalid. please get new link 1 '
+                "message": 'The token is invalid. please get new link'
             })
 
         user = User.objects.filter(pk=user_id).first()
@@ -292,20 +293,22 @@ class ResetPasswordConfirmView(View):
         if user is None:
             return JsonResponse({
                 'success':False,
-                "message": 'The token is invalid. please get new link 2 '
+                "message": 'The token is invalid. please get new link'
             })
 
     
         form = ResetPasswordForm(request.POST)
-
-        print('****')
+ 
 
         if form.is_valid():
-            print('------')
-            password = form.cleaned_data.get('password')
+
+            password = form.cleaned_data.get('reset_password')
             user.set_password(password)
             user.save()
             login(request, user)
+            user_id = user.id
+            delete_reset_password_token(user_id, token)
+
             messages.success(request,'change password is successfully')
             delete_reset_password_token(token, user_id)
             return JsonResponse({
@@ -313,10 +316,8 @@ class ResetPasswordConfirmView(View):
                 'message': 'change password is successfully',
                 'redirect_url': reverse('home')
             }, status=200)
-        print('form error: ', form.errors.get_json_data())
 
         return JsonResponse({
             'success': False,
-            'message': form.errors.get_json_data()
+            'errors': form.errors.get_json_data()
         }, status=400)
-

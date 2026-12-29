@@ -37,13 +37,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
     const closeForgotModal = document.getElementById("closeForgotModal");
     const forgotForm = document.getElementById("forgotForm");
+    const resetEmail = document.getElementById("resetEmail");
+    const email = document.getElementById("email");
 
     if (forgotPasswordBtn) {
         forgotPasswordBtn.addEventListener("click", () => {
             openModal(forgotModal);
 
-            const email = document.getElementById("email");
-            const resetEmail = document.getElementById("resetEmail");
 
             if (email && resetEmail && email.value.trim()) {
                 resetEmail.value = email.value.trim();
@@ -99,12 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 } else {
                     elementErrorMassageLogin.classList.remove('hidden')
-                    for (const field in data.messages) {
-                        data.messages[field].forEach(error => {
-                        errorMassageLogin.textContent = error.message
-                        })
-                    }
-
+                    errorMassageLogin.textContent = data.message.__all__[0].message
                 }
                 
                 
@@ -128,13 +123,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // Demo only - connect to Django password reset API later.
-            // showMessage(
-            //     message,
-            //     "Password recovery is not connected yet.",
-            //     "error"
-            // );
+            const resetPasswordBtn = document.getElementById('resetPasswordBtn')
+            if (resetPasswordBtn) {
+                resetPasswordBtn.disabled = true;
+                resetPasswordBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
 
+            
             try {
 
                 const response = await fetch(forgotPasswordUrl, {
@@ -146,7 +141,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 const data = await  response.json()
 
                 if (response.ok) {
-                    
+                    resetEmail.classList.add('hidden');
+                    document.getElementById('forgotSuccess')?.classList.remove('hidden');
+
                 } else {
                     console.log(data)
                 }
