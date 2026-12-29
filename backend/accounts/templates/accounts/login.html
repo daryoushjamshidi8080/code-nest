@@ -186,9 +186,14 @@
                         placeholder="you@example.com"
                         required
                     >
+                    <div id="forgotSuccess" class=" hidden rounded-lg bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700 p-4 text-center">
+                        <p class="text-sm font-medium text-emerald-700 dark:text-emerald-300">
+                            Email sent! Please check your inbox and click the link to reset your password.
+                        </p>
+                    </div>
                 </div>
 
-                <button type="submit" class="btn-primary w-full">
+                <button id="resetPasswordBtn" type="submit" class="btn-primary w-full">
                     Send Reset Instructions
                 </button>
 

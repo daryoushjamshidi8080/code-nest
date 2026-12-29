@@ -63,11 +63,12 @@ class ResetPasswordForm(forms.Form):
     """
     a class for get new password and confirm password for forgot password
     """
-    password = forms.CharField(widget=forms.PasswordInput)
-    confirm_password = forms.CharField(widget=forms.PasswordInput)
+    reset_password = forms.CharField(widget=forms.PasswordInput)
+    confirm_reset_password = forms.CharField(widget=forms.PasswordInput)
 
-    def clean_password(self):
-        password = self.cleaned_data['password']
+    def clean_reset_password(self):
+        password = self.cleaned_data.get('reset_password')
+        print('clean_data :', password)
 
         if len(password) <8 :
             raise forms.ValidationError(
@@ -78,13 +79,15 @@ class ResetPasswordForm(forms.Form):
 
     def clean(self):
         cleaned_data =  super().clean()
+    
+        print('clean data:',cleaned_data)
+        reset_password = cleaned_data.get('reset_password')
+        confirm_reset_password = cleaned_data.get('confirm_reset_password')
+        print('reset_password:', reset_password, 'confirm_reset_password:',confirm_reset_password )
 
-        password = cleaned_data.get('password')
-        confirm_password = cleaned_data.get('confirm_password')
-
-        if password != confirm_password:
+        if reset_password != confirm_reset_password:
                 self.add_error(
-                    'confirm_password',
+                    'confirm_reset_password',
                     'The two password fields did not match.'
                 )
 
