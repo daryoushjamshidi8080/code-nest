@@ -99,12 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 } else {
                     elementErrorMassageLogin.classList.remove('hidden')
-                    for (const field in data.messages) {
-                        data.messages[field].forEach(error => {
-                        errorMassageLogin.textContent = error.message
-                        })
-                    }
-
+                    errorMassageLogin.textContent = data.message.__all__[0].message
                 }
                 
                 

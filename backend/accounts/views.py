@@ -141,8 +141,6 @@ class VerificationEmailView(View):
         user.is_active = True
 
         user.save()
-        request.session['user_name'] = 'daruoush'
-        print('session : ',request.session.session_key)
         login(request, user)# login auto before sign up
 
 
