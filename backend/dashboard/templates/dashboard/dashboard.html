@@ -113,5 +113,320 @@
 
     </section>
 
+<!-- ======================================
+     EDIT PROFILE MODAL
+====================================== -->
+
+<div id="editProfileModal" class="modal-overlay hidden">
+    <div class="modal-content">
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">Edit Profile</h2>
+            <button type="button" class="modal-close text-2xl"
+                    data-close="editProfileModal">&times;</button>
+        </div>
+
+        <form id="editProfileForm" class="space-y-4">
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Full Name</label>
+                <input id="profileNameInput" class="form-input" type="text"
+                       placeholder="Your full name" required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Professional Title</label>
+                <input id="profileTitleInput" class="form-input" type="text"
+                       placeholder="Backend Developer" required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Short Bio</label>
+                <textarea id="profileBioInput" class="form-textarea"
+                          placeholder="Write a short bio..." required></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">About Me</label>
+                <textarea id="profileAboutInput" class="form-textarea"
+                          placeholder="Tell others more about yourself..." required></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Technical Skills</label>
+                <input id="profileSkillsInput" class="form-input" type="text"
+                       placeholder="Python, Django, PostgreSQL">
+                <p class="text-xs text-slate-400 mt-1">
+                    Separate skills with commas.
+                </p>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">GitHub URL</label>
+                <input id="profileGithubInput" class="form-input" type="url"
+                       placeholder="https://github.com/username">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">LinkedIn URL</label>
+                <input id="profileLinkedinInput" class="form-input" type="url"
+                       placeholder="https://linkedin.com/in/username">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Website URL</label>
+                <input id="profileWebsiteInput" class="form-input" type="url"
+                       placeholder="https://example.com">
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center gap-3 pt-4">
+                <button type="button" id="openResetPasswordBtn" class="btn-secondary">
+                    Reset Password
+                </button>
+                <div class="flex gap-3">
+                    <button type="button" class="btn-secondary"
+                            data-close="editProfileModal">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- ======================================
+     RESET PASSWORD MODAL
+====================================== -->
+
+<div id="resetPasswordModal" class="modal-overlay hidden">
+    <div class="modal-content">
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">Reset Password</h2>
+            <button type="button" class="modal-close text-2xl"
+                    data-close="resetPasswordModal">&times;</button>
+        </div>
+
+        <form id="resetPasswordForm" class="space-y-4">
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Current Password</label>
+                <input id="currentPasswordInput" class="form-input" type="password"
+                       placeholder="Enter current password" required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">New Password</label>
+                <input id="newPasswordInput" class="form-input" type="password"
+                       placeholder="Enter new password" required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Confirm Password</label>
+                <input id="confirmPasswordInput" class="form-input" type="password"
+                       placeholder="Repeat new password" required>
+            </div>
+
+            <p id="resetPasswordMessage" class="text-sm hidden"></p>
+
+            <div class="flex justify-end gap-3 pt-4">
+                <button type="button" class="btn-secondary"
+                        data-close="resetPasswordModal">Cancel</button>
+                <button type="submit" class="btn-primary">Reset Password</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- ======================================
+     ADD PROJECT MODAL
+====================================== -->
+
+<div id="addProjectModal" class="modal-overlay hidden">
+    <div class="modal-content">
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">Add New Project</h2>
+            <button type="button" class="modal-close text-2xl"
+                    data-close="addProjectModal">&times;</button>
+        </div>
+
+        <form id="addProjectForm" class="space-y-4">
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Project Title</label>
+                <input id="projectTitle" class="form-input" type="text"
+                       placeholder="Enter project title" required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Description</label>
+                <textarea id="projectDescription" class="form-textarea"
+                          placeholder="Describe your project..." required></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Technologies</label>
+                <input id="projectTechnologies" class="form-input" type="text"
+                       placeholder="Python, Django, PostgreSQL" required>
+                <p class="text-xs text-slate-400 mt-1">
+                    Separate technologies with commas.
+                </p>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">GitHub URL</label>
+                <input id="projectGithub" class="form-input" type="url"
+                       placeholder="https://github.com/username/project">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Live Demo URL</label>
+                <input id="projectDemo" class="form-input" type="url"
+                       placeholder="https://example.com">
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4">
+                <button type="button" class="btn-secondary"
+                        data-close="addProjectModal">Cancel</button>
+                <button type="submit" class="btn-primary">Add Project</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- ======================================
+     WRITE ARTICLE MODAL
+====================================== -->
+
+<div id="writeArticleModal" class="modal-overlay hidden">
+    <div class="modal-content">
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">Write an Article</h2>
+            <button type="button" class="modal-close text-2xl"
+                    data-close="writeArticleModal">&times;</button>
+        </div>
+
+        <form id="writeArticleForm" class="space-y-4">
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Article Title</label>
+                <input id="articleTitle" class="form-input" type="text"
+                       placeholder="Enter article title" required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Category</label>
+                <select id="articleCategory" class="form-select" required>
+                    <option value="">Select a category</option>
+                    <option value="Python">Python</option>
+                    <option value="Django">Django</option>
+                    <option value="Backend Development">Backend Development</option>
+                    <option value="Artificial Intelligence">Artificial Intelligence</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Short Summary</label>
+                <textarea id="articleSummary" class="form-textarea"
+                          placeholder="Write a short introduction..." required></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Article Content</label>
+                <textarea id="articleContent" class="form-textarea"
+                          style="min-height: 220px"
+                          placeholder="Start writing your article..." required></textarea>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4">
+                <button type="button" class="btn-secondary"
+                        data-close="writeArticleModal">Cancel</button>
+                <button type="submit" class="btn-primary">Publish Article</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- ======================================
+     BUILD RESUME MODAL
+====================================== -->
+
+<div id="resumeModal" class="modal-overlay hidden">
+    <div class="modal-content">
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">Build My Resume</h2>
+            <button type="button" class="modal-close text-2xl"
+                    data-close="resumeModal">&times;</button>
+        </div>
+
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+            Generate a simple resume using your CodeNest profile information.
+        </p>
+
+        <div id="resumePreview"
+             class="border border-slate-200 dark:border-slate-700 rounded-xl p-6 space-y-4">
+
+            <div>
+                <h2 id="resumeName" class="text-2xl font-bold">Your Name</h2>
+                <p id="resumeTitle" class="text-indigo-600 font-medium">
+                    Professional Title
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-bold border-b pb-2 mb-2">About</h3>
+                <p id="resumeAbout" class="text-sm leading-6">
+                    Your profile description will appear here.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-bold border-b pb-2 mb-2">Skills</h3>
+                <p id="resumeSkills" class="text-sm leading-6"></p>
+            </div>
+
+            <div>
+                <h3 class="font-bold border-b pb-2 mb-2">Projects</h3>
+                <div id="resumeProjects" class="space-y-2 text-sm"></div>
+            </div>
+
+            <div>
+                <h3 class="font-bold border-b pb-2 mb-2">Contact & Links</h3>
+                <div id="resumeLinks" class="text-sm space-y-1"></div>
+            </div>
+
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-3 mt-6">
+            <button type="button" class="btn-secondary"
+                    data-close="resumeModal">Close</button>
+
+            <button type="button" id="printResumeBtn" class="btn-primary">
+                Print / Save PDF
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
 </main>
 {% endblock %}
+
+{% block js %}
+    {{ block.super }}
+    <script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock js %}
